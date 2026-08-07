@@ -1,0 +1,17 @@
+model:
+  name: xgboost
+  target_column: AQI
+
+features:
+  lag_days: 3
+  rolling_windows:
+    - 3
+    - 7
+
+models:
+  linear_regression: true
+  random_forest: true
+  xgboost: true
+  lightgbm: true
+  lstm: false
+  gru: false
