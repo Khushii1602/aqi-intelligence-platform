@@ -1,17 +1,17 @@
 model:
-  name: xgboost
   target_column: AQI
 
-features:
-  lag_days: 3
-  rolling_windows:
-    - 3
-    - 7
+dataset:
+  processed_path: ml/data/processed/processed_data.csv
 
 models:
   linear_regression: true
   random_forest: true
   xgboost: true
-  lightgbm: true
+  lightgbm: false
   lstm: false
   gru: false
+
+exclude_columns:
+  - DATE
+  - AQI_CATEGORY
