@@ -28,3 +28,20 @@ Thumbs.db
 
 # Logs
 *.log
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# ML outputs
+ml/outputs/
+ml/saved_models/
+
+# OS files
+Desktop.ini
+
+# VS Code
+.history/
