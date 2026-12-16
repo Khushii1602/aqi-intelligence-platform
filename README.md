@@ -1,158 +1,63 @@
-# 🌍 AQI Intelligence Platform
+# AQI Intelligence Platform
 
-> A production-ready Air Quality Intelligence Platform that combines Machine Learning, Deep Learning, Explainable AI, and Real-Time Environmental Data for Air Quality Index (AQI) forecasting.
+A modular machine-learning project for preparing environmental data and developing AQI prediction models.
 
----
+**Status:** In development — data preprocessing and model components are implemented; the integrated training workflow, API and dashboard are not yet complete.
 
-## 🚀 Features
+## Implemented components
 
-- 📈 AQI Prediction
-- 🔮 Multi-day AQI Forecasting
-- 🤖 Multiple ML Models
-  - Linear Regression
-  - Random Forest
-  - XGBoost
-  - LightGBM
-  - LSTM
-  - GRU
-- 🧠 SHAP Explainability
-- 📊 Interactive Analytics Dashboard
-- ⚡ FastAPI Backend
-- 💻 React Frontend
-- 🌦️ Weather API Integration
-- 🗺️ Pollution Heatmaps
-- 🐳 Docker Support
-- 🔄 GitHub Actions CI/CD
-- 🧪 Automated Testing
+- CSV and Excel data loading, input validation and data cleaning.
+- Air-quality feature engineering and processed dataset generation.
+- Model classes for linear regression, random forest and XGBoost.
+- Configuration files and reusable dataset, evaluation and model-persistence utilities.
 
----
-
-# 🏗️ Project Architecture
+## Architecture
 
 ```text
-                  +-------------------+
-                  | Raw AQI Dataset   |
-                  +---------+---------+
-                            |
-                            v
-                  +-------------------+
-                  | Data Pipeline     |
-                  +---------+---------+
-                            |
-                            v
-               +-------------------------+
-               | Feature Engineering     |
-               +-----------+-------------+
-                           |
-                           v
-                 +----------------------+
-                 | ML/DL Models         |
-                 | RF • XGB • LSTM ...  |
-                 +----------+-----------+
-                            |
-                            v
-                  +--------------------+
-                  | Evaluation         |
-                  +----------+---------+
-                             |
-          +------------------+------------------+
-          |                                     |
-          v                                     v
- +---------------------+               +--------------------+
- | FastAPI Backend     |               | Saved Models       |
- +----------+----------+               +--------------------+
-            |
-            v
- +----------------------+
- | React Dashboard      |
- +----------------------+
+Raw environmental data
+    ↓
+Validation and preprocessing
+    ↓
+Feature engineering
+    ↓
+Processed data → ML model components
+    ↓
+Planned: integrated training, API and dashboard
 ```
 
----
+## Project structure
 
-# 📂 Project Structure
+| Folder | Purpose |
+| --- | --- |
+| `ml/data/` | Raw data and generated datasets |
+| `ml/src/preprocessing/` | Loading, validation and cleaning |
+| `ml/src/feature_engineering/` | Feature engineering |
+| `ml/src/models/` | Model classes and training scaffold |
+| `ml/src/evaluation/` | Evaluation and reporting utilities |
+| `ml/configs/` | Model and training settings |
+| `backend/` | API scaffold and dependency definitions |
+| `frontend/` | React/Vite starter |
+| `docs/` | Architecture documentation |
 
-```text
-aqi-intelligence-platform/
+## Run the data pipeline
 
-backend/
-frontend/
-ml/
-docs/
-tests/
-docker/
-.github/
+From the repository root, use a Python environment with pandas, NumPy and openpyxl installed.
+
+```bash
+cd ml
+mkdir -p data/processed
+python test_pipeline.py
 ```
 
----
+The script loads the included Excel dataset, validates it, engineers features and writes `data/processed/processed_data.csv`. Review the source data and requirements before running it.
 
-# 🛠️ Tech Stack
+## Roadmap
 
-### Frontend
+- Complete the model training and evaluation workflow.
+- Add time-series and deep-learning models.
+- Integrate explainability, FastAPI endpoints and a React analytics dashboard.
+- Validate local deployment, tests and production-readiness.
 
-- React
-- Vite
-- Tailwind CSS
-- Plotly
+## License
 
-### Backend
-
-- FastAPI
-- Uvicorn
-
-### Machine Learning
-
-- Scikit-Learn
-- TensorFlow
-- XGBoost
-- LightGBM
-- SHAP
-- Optuna
-
-### Database
-
-- PostgreSQL (planned)
-
-### Deployment
-
-- Docker
-- GitHub Actions
-- Render
-- Vercel
-
----
-
-# 📅 Development Roadmap
-
-- [x] Project Structure
-- [x] Data Loading Pipeline
-- [x] Data Validation
-- [x] Data Preprocessing
-- [x] Feature Engineering
-- [ ] Model Training Framework
-- [ ] LSTM
-- [ ] GRU
-- [ ] Explainable AI
-- [ ] FastAPI
-- [ ] React Dashboard
-- [ ] Docker
-- [ ] CI/CD
-- [ ] Deployment
-
----
-
-# 📈 Current Progress
-
-🚧 Project under active development.
-
----
-
-# 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome.
-
----
-
-# 📜 License
-
-MIT License
+[MIT License](LICENSE)
