@@ -1,0 +1,497 @@
+{
+    "forecast_date": "2025-01-01",
+    "history_end_date": "2024-12-31",
+    "forecast_horizon_days": 1,
+    "model": "Random Forest",
+    "predicted_aqi": 179.13,
+    "raw_prediction": 179.1286,
+    "category": "Moderate",
+    "feature_count": 70,
+    "explanation": {
+        "base_value": 229.7271,
+        "top_contributions": [
+            {
+                "feature": "AQI_LAG_1",
+                "value": 136.0,
+                "contribution": -38.7263,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM2.5_LAG_1",
+                "value": 62.86,
+                "contribution": -36.8569,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_LAG_1",
+                "value": 156.64,
+                "contribution": 14.3435,
+                "direction": "increases"
+            },
+            {
+                "feature": "DAY_OF_YEAR",
+                "value": 1.0,
+                "contribution": 6.5999,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_ROLLING_3",
+                "value": 120.6667,
+                "contribution": -2.7718,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM2.5_ROLLING_3",
+                "value": 55.3267,
+                "contribution": -2.769,
+                "direction": "decreases"
+            },
+            {
+                "feature": "NO2_LAG_1",
+                "value": 45.58,
+                "contribution": 2.0524,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_ROLLING_14",
+                "value": 51.0421,
+                "contribution": 1.6177,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_ROLLING_7",
+                "value": 190.3571,
+                "contribution": -1.5784,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_ROLLING_3",
+                "value": 132.9367,
+                "contribution": -1.206,
+                "direction": "decreases"
+            }
+        ],
+        "all_contributions": [
+            {
+                "feature": "AQI_LAG_1",
+                "value": 136.0,
+                "contribution": -38.7263,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM2.5_LAG_1",
+                "value": 62.86,
+                "contribution": -36.8569,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_LAG_1",
+                "value": 156.64,
+                "contribution": 14.3435,
+                "direction": "increases"
+            },
+            {
+                "feature": "DAY_OF_YEAR",
+                "value": 1.0,
+                "contribution": 6.5999,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_ROLLING_3",
+                "value": 120.6667,
+                "contribution": -2.7718,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM2.5_ROLLING_3",
+                "value": 55.3267,
+                "contribution": -2.769,
+                "direction": "decreases"
+            },
+            {
+                "feature": "NO2_LAG_1",
+                "value": 45.58,
+                "contribution": 2.0524,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_ROLLING_14",
+                "value": 51.0421,
+                "contribution": 1.6177,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_ROLLING_7",
+                "value": 190.3571,
+                "contribution": -1.5784,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_ROLLING_3",
+                "value": 132.9367,
+                "contribution": -1.206,
+                "direction": "decreases"
+            },
+            {
+                "feature": "NO2_ROLLING_7",
+                "value": 46.1514,
+                "contribution": 1.1949,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_ROLLING_3",
+                "value": 42.2867,
+                "contribution": 1.1555,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_LAG_3",
+                "value": 114.0,
+                "contribution": -1.0199,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_STD_7",
+                "value": 88.6281,
+                "contribution": 0.9943,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_LAG_14",
+                "value": 382.0,
+                "contribution": 0.9687,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_LAG_14",
+                "value": 60.64,
+                "contribution": 0.7921,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_LAG_3",
+                "value": 40.12,
+                "contribution": 0.7054,
+                "direction": "increases"
+            },
+            {
+                "feature": "MONTH",
+                "value": 1.0,
+                "contribution": 0.6314,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM10_LAG_14",
+                "value": 463.83,
+                "contribution": 0.6291,
+                "direction": "increases"
+            },
+            {
+                "feature": "O3_LAG_7",
+                "value": 16.8,
+                "contribution": 0.5597,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM10_ROLLING_7",
+                "value": 193.2757,
+                "contribution": -0.5189,
+                "direction": "decreases"
+            },
+            {
+                "feature": "NO2_LAG_7",
+                "value": 53.52,
+                "contribution": 0.5158,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM10_ROLLING_14",
+                "value": 283.5143,
+                "contribution": 0.4664,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM2.5_LAG_14",
+                "value": 183.92,
+                "contribution": 0.4431,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_STD_7",
+                "value": 70.1087,
+                "contribution": -0.4391,
+                "direction": "decreases"
+            },
+            {
+                "feature": "SO2_LAG_14",
+                "value": 13.22,
+                "contribution": -0.3969,
+                "direction": "decreases"
+            },
+            {
+                "feature": "CO_ROLLING_14",
+                "value": 0.8036,
+                "contribution": -0.3938,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_LAG_2",
+                "value": 123.37,
+                "contribution": 0.3897,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM2.5_LAG_3",
+                "value": 53.17,
+                "contribution": -0.3833,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM2.5_LAG_2",
+                "value": 49.95,
+                "contribution": 0.3669,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_STD_7",
+                "value": 4.8113,
+                "contribution": 0.3225,
+                "direction": "increases"
+            },
+            {
+                "feature": "O3_ROLLING_14",
+                "value": 18.0207,
+                "contribution": 0.2976,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM2.5_ROLLING_7",
+                "value": 77.8757,
+                "contribution": -0.2967,
+                "direction": "decreases"
+            },
+            {
+                "feature": "O3_LAG_2",
+                "value": 15.26,
+                "contribution": 0.2892,
+                "direction": "increases"
+            },
+            {
+                "feature": "O3_STD_7",
+                "value": 1.9457,
+                "contribution": -0.2795,
+                "direction": "decreases"
+            },
+            {
+                "feature": "DAY",
+                "value": 1.0,
+                "contribution": -0.2294,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM10_LAG_7",
+                "value": 313.28,
+                "contribution": 0.2291,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM2.5_LAG_7",
+                "value": 119.61,
+                "contribution": 0.2258,
+                "direction": "increases"
+            },
+            {
+                "feature": "O3_LAG_1",
+                "value": 15.61,
+                "contribution": 0.2232,
+                "direction": "increases"
+            },
+            {
+                "feature": "NO2_LAG_2",
+                "value": 41.16,
+                "contribution": 0.2113,
+                "direction": "increases"
+            },
+            {
+                "feature": "MONTH_COS",
+                "value": 0.866,
+                "contribution": 0.2112,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM10_LAG_3",
+                "value": 118.8,
+                "contribution": -0.2049,
+                "direction": "decreases"
+            },
+            {
+                "feature": "PM2.5_STD_7",
+                "value": 30.0564,
+                "contribution": 0.2021,
+                "direction": "increases"
+            },
+            {
+                "feature": "SO2_ROLLING_7",
+                "value": 12.8229,
+                "contribution": 0.2002,
+                "direction": "increases"
+            },
+            {
+                "feature": "SO2_LAG_7",
+                "value": 12.9,
+                "contribution": 0.1828,
+                "direction": "increases"
+            },
+            {
+                "feature": "AQI_LAG_7",
+                "value": 260.0,
+                "contribution": -0.1803,
+                "direction": "decreases"
+            },
+            {
+                "feature": "SO2_LAG_1",
+                "value": 12.22,
+                "contribution": 0.1775,
+                "direction": "increases"
+            },
+            {
+                "feature": "O3_ROLLING_7",
+                "value": 15.7629,
+                "contribution": 0.1747,
+                "direction": "increases"
+            },
+            {
+                "feature": "SO2_LAG_3",
+                "value": 12.39,
+                "contribution": 0.1717,
+                "direction": "increases"
+            },
+            {
+                "feature": "PM2.5_ROLLING_14",
+                "value": 113.95,
+                "contribution": -0.1483,
+                "direction": "decreases"
+            },
+            {
+                "feature": "AQI_ROLLING_14",
+                "value": 256.6786,
+                "contribution": 0.144,
+                "direction": "increases"
+            },
+            {
+                "feature": "CO_LAG_14",
+                "value": 0.61,
+                "contribution": 0.1435,
+                "direction": "increases"
+            },
+            {
+                "feature": "CO_ROLLING_3",
+                "value": 0.9867,
+                "contribution": 0.1257,
+                "direction": "increases"
+            },
+            {
+                "feature": "CO_LAG_7",
+                "value": 0.71,
+                "contribution": -0.1138,
+                "direction": "decreases"
+            },
+            {
+                "feature": "CO_LAG_3",
+                "value": 0.93,
+                "contribution": 0.0958,
+                "direction": "increases"
+            },
+            {
+                "feature": "CO_LAG_1",
+                "value": 1.04,
+                "contribution": -0.0567,
+                "direction": "decreases"
+            },
+            {
+                "feature": "CO_STD_7",
+                "value": 0.1577,
+                "contribution": 0.0558,
+                "direction": "increases"
+            },
+            {
+                "feature": "O3_LAG_14",
+                "value": 19.44,
+                "contribution": 0.0509,
+                "direction": "increases"
+            },
+            {
+                "feature": "SO2_ROLLING_3",
+                "value": 12.4267,
+                "contribution": -0.0489,
+                "direction": "decreases"
+            },
+            {
+                "feature": "AQI_LAG_2",
+                "value": 112.0,
+                "contribution": -0.0387,
+                "direction": "decreases"
+            },
+            {
+                "feature": "DAY_OF_WEEK",
+                "value": 2.0,
+                "contribution": -0.0358,
+                "direction": "decreases"
+            },
+            {
+                "feature": "O3_ROLLING_3",
+                "value": 15.1133,
+                "contribution": -0.0351,
+                "direction": "decreases"
+            },
+            {
+                "feature": "CO_LAG_2",
+                "value": 0.99,
+                "contribution": -0.0318,
+                "direction": "decreases"
+            },
+            {
+                "feature": "SO2_LAG_2",
+                "value": 12.67,
+                "contribution": 0.0312,
+                "direction": "increases"
+            },
+            {
+                "feature": "CO_ROLLING_7",
+                "value": 0.9229,
+                "contribution": -0.0296,
+                "direction": "decreases"
+            },
+            {
+                "feature": "O3_LAG_3",
+                "value": 14.47,
+                "contribution": 0.0293,
+                "direction": "increases"
+            },
+            {
+                "feature": "SO2_ROLLING_14",
+                "value": 13.025,
+                "contribution": -0.0265,
+                "direction": "decreases"
+            },
+            {
+                "feature": "MONTH_SIN",
+                "value": 0.5,
+                "contribution": -0.0045,
+                "direction": "decreases"
+            },
+            {
+                "feature": "IS_WEEKEND",
+                "value": 0.0,
+                "contribution": 0.0018,
+                "direction": "increases"
+            },
+            {
+                "feature": "SO2_STD_7",
+                "value": 0.6146,
+                "contribution": -0.0008,
+                "direction": "decreases"
+            }
+        ]
+    }
+}

@@ -1,24 +1,44 @@
+
 import pandas as pd
+import numpy as np
 
 
 class FeatureEngineer:
 
-    @staticmethod
-    def create_time_features(df: pd.DataFrame):
-        df = df.copy()
+    POLLUTANTS = [
+        "PM2.5", "PM10", "NO2",
+        "SO2", "CO", "O3", "AQI"
+    ]
 
-        df["DATE"] = pd.to_datetime(df["DATE"])
+    @staticmethod
+    def create_time_features(df):
+
         df = df.copy()
 
         df["YEAR"] = df["DATE"].dt.year
         df["MONTH"] = df["DATE"].dt.month
         df["DAY"] = df["DATE"].dt.day
         df["DAY_OF_WEEK"] = df["DATE"].dt.dayofweek
-        df["WEEK_OF_YEAR"] = df["DATE"].dt.isocalendar().week.astype(int)
+        df["DAY_OF_YEAR"] = df["DATE"].dt.dayofyear
+
+        df["IS_WEEKEND"] = (
+            df["DAY_OF_WEEK"] >= 5
+        ).astype(int)
+
+        df["MONTH_SIN"] = np.sin(
+            2 * np.pi * df["MONTH"] / 12
+        )
+
+        df["MONTH_COS"] = np.cos(
+            2 * np.pi * df["MONTH"] / 12
+        )
 
         return df
-            @staticmethod
+
+    @staticmethod
     def create_season(df):
+
+        df = df.copy()
 
         def get_season(month):
 
@@ -36,91 +56,93 @@ class FeatureEngineer:
         df["SEASON"] = df["MONTH"].apply(get_season)
 
         return df
-            @staticmethod
+
+    @staticmethod
     def create_lag_features(df):
 
-        pollutants = [
-            "PM2.5",
-            "PM10",
-            "NO2",
-            "SO2",
-            "CO",
-            "O3"
-        ]
+        features = {}
 
-        for feature in pollutants:
+        for pollutant in FeatureEngineer.POLLUTANTS:
 
-            df[f"{feature}_LAG_1"] = df[feature].shift(1)
+            for lag in [1, 2, 3, 7, 14]:
 
-            df[f"{feature}_LAG_2"] = df[feature].shift(2)
+                features[f"{pollutant}_LAG_{lag}"] = (
+                    df[pollutant].shift(lag)
+                )
 
-            df[f"{feature}_LAG_3"] = df[feature].shift(3)
+        return pd.concat(
+            [df, pd.DataFrame(features, index=df.index)],
+            axis=1
+        )
 
-        return df
-            @staticmethod
+    @staticmethod
     def rolling_features(df):
 
-        pollutants = [
-            "PM2.5",
-            "PM10",
-            "NO2",
-            "SO2",
-            "CO",
-            "O3"
-        ]
+        features = {}
 
-        for feature in pollutants:
+        for pollutant in FeatureEngineer.POLLUTANTS:
 
-            df[f"{feature}_ROLLING_3"] = (
-                df[feature]
-                .rolling(3)
-                .mean()
+            past_values = df[pollutant].shift(1)
+
+            for window in [3, 7, 14]:
+
+                features[f"{pollutant}_ROLLING_{window}"] = (
+                    past_values.rolling(window).mean()
+                )
+
+            features[f"{pollutant}_STD_7"] = (
+                past_values.rolling(7).std()
             )
 
-            df[f"{feature}_ROLLING_7"] = (
-                df[feature]
-                .rolling(7)
-                .mean()
-            )
+        return pd.concat(
+            [df, pd.DataFrame(features, index=df.index)],
+            axis=1
+        )
 
-        return df
-        @staticmethod
+    @staticmethod
     def create_aqi_category(df):
 
-        def category(aqi):
+        df = df.copy()
 
-            if aqi <= 50:
-                return "Good"
-
-            elif aqi <= 100:
-                return "Satisfactory"
-
-            elif aqi <= 200:
-                return "Moderate"
-
-            elif aqi <= 300:
-                return "Poor"
-
-            elif aqi <= 400:
-                return "Very Poor"
-
-            return "Severe"
-
-        df["AQI_CATEGORY"] = df["AQI"].apply(category)
+        df["AQI_CATEGORY"] = pd.cut(
+            df["AQI"],
+            bins=[-1, 50, 100, 200, 300, 400, 500],
+            labels=[
+                "Good",
+                "Satisfactory",
+                "Moderate",
+                "Poor",
+                "Very Poor",
+                "Severe"
+            ]
+        )
 
         return df
 
     @staticmethod
     def build(df):
 
+        df = df.copy()
+
+        df["DATE"] = pd.to_datetime(df["DATE"])
+
+        df = df.sort_values("DATE").reset_index(drop=True)
+
+        gaps = df["DATE"].diff().dropna()
+
+        if not gaps.eq(pd.Timedelta(days=1)).all():
+            raise ValueError(
+                "Dataset contains missing or duplicate dates"
+            )
+
         df = FeatureEngineer.create_time_features(df)
-
         df = FeatureEngineer.create_season(df)
-
         df = FeatureEngineer.create_lag_features(df)
-
         df = FeatureEngineer.rolling_features(df)
+        df = FeatureEngineer.create_aqi_category(df)
 
-        df = df.dropna()
+        df = df.dropna().reset_index(drop=True)
+
+        print(f"Engineered dataset: {df.shape}")
 
         return df

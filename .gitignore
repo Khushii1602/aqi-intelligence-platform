@@ -1,47 +1,56 @@
-# Python
+
+# Virtual environments
 .venv/
+.venv-prod/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
 __pycache__/
 *.pyc
-
-# Node
-node_modules/
-
-# Environment
-.env
-
-# Build
-dist/
-build/
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# ML artifacts
-*.h5
-*.keras
-*.pkl
-
-# Logs
-*.log
-# Python cache
+*.pyo
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 
-# Coverage
+# Frontend
+node_modules/
+dist/
+build/
+.vercel/
+
+# Backup files
+*_backup/
+*_backup.py
+*.bak
+
+# IDE files
+.vscode/
+.idea/
+.history/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and cache
+*.log
+.cache/
+.huggingface/
 .coverage
 htmlcov/
 
-# ML outputs
+# Unused ML outputs
 ml/outputs/
 ml/saved_models/
-
-# OS files
-Desktop.ini
-
-# VS Code
-.history/
+*.h5
+*.keras
+*.pkl
