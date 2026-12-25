@@ -1,72 +1,112 @@
 [
     {
         "chunk_id": "chunk_00000",
-        "text": "# AQI Intelligence Platform\n\n## Project Overview\n\nThe AQI Intelligence Platform is an explainable\nmachine learning system for one-day-ahead air\nquality forecasting and historical pollution analysis.\n\n## Dataset\n\nThe historical dataset contains 1,461 daily\nobservations from January 1, 2021 to December 31, 2024.\n\nThe measured variables include:\n\n- PM2.5\n- PM10\n- NO2\n- SO2\n- CO\n- Ozone\n- AQI\n\nAfter feature engineering, 1,447 observations\nare available for model development.",
+        "text": "# AQI Intelligence Platform — Project Knowledge Base\n\n## Project Overview\n\nThe AQI Intelligence Platform combines machine learning, historical pollution analytics, explainable AI, hybrid retrieval-augmented generation, and an interactive React dashboard.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 475
+        "character_count": 254
     },
     {
         "chunk_id": "chunk_00001",
-        "text": "## Feature Engineering\n\nThe forecasting model uses 70 input features.\n\nThese include:\n\n- Calendar features\n- Day of week\n- Day of year\n- Weekend indicators\n- Cyclical month encoding\n- Lag features of 1, 2, 3, 7 and 14 days\n- Rolling averages of 3, 7 and 14 days\n- Seven-day rolling standard deviation\n\nOnly historical pollutant observations are used\nto forecast the following day's AQI.",
+        "text": "## Dataset\n\n- Original records: 1,461 daily observations.\n- Historical period: January 1, 2021 to December 31, 2024.\n- Feature-engineered records: 1,447.\n- Model input features: 70.\n- Pollutants: PM2.5, PM10, NO2, SO2, CO and O3.\n- Historical average AQI: 222.06.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 386
+        "character_count": 263
     },
     {
         "chunk_id": "chunk_00002",
-        "text": "## Machine Learning Models\n\nThe following models were evaluated:\n\n- Persistence Baseline\n- Linear Regression\n- Ridge Regression\n- Random Forest\n- XGBoost\n\nRandom Forest was selected based on the lowest\nvalidation mean absolute error.",
+        "text": "## Feature Engineering\n\nThe model uses historical pollutant observations, lag features, rolling averages, rolling standard deviations and calendar features.\n\nLag periods include 1, 2, 3, 7 and 14 days. Rolling features use previous observations to prevent target leakage.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 233
+        "character_count": 271
     },
     {
         "chunk_id": "chunk_00003",
-        "text": "## Model Performance\n\nSelected model: Random Forest\n\nNumber of decision trees: 200\n\nTest MAE: 29.26 AQI points\n\nTest RMSE: 38.83 AQI points\n\nTest R-squared: 0.8820\n\nPersistence baseline test MAE: 32.97\n\nTest MAE improvement over baseline: approximately 11.25%.\n\nR-squared represents explained variance.\nIt must not be interpreted as classification accuracy.",
+        "text": "## Machine Learning Models\n\nThe evaluated models include Linear Regression, Ridge Regression, Random Forest, XGBoost and a persistence baseline.\n\nRandom Forest was selected because it achieved the lowest validation MAE of approximately 36.68.\n\nThe selected Random Forest contains 200 decision trees with a maximum depth of 8.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 357
+        "character_count": 325
     },
     {
         "chunk_id": "chunk_00004",
-        "text": "## Explainable Artificial Intelligence\n\nSHAP is used to explain the Random Forest predictions.\n\nThe most influential features on the test dataset are:\n\n1. Previous-day PM2.5: 37.36 mean absolute SHAP value\n2. Previous-day AQI: 35.91 mean absolute SHAP value\n3. Previous-day PM10: 22.37 mean absolute SHAP value\n\nSHAP contributions explain model behavior.\nThey do not establish causal relationships.",
+        "text": "## Model Performance\n\nFinal held-out test results:\n\n- MAE: 29.26\n- RMSE: 38.83\n- R-squared: 0.8820\n- Persistence baseline MAE: 32.97\n- Test MAE improvement over persistence: approximately 11.25%.\n\nR-squared measures explained variance and must not be described as classification accuracy.\n\nModel selection was based on validation performance. The selected model and persistence baseline were evaluated on the final test set.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 398
+        "character_count": 424
     },
     {
         "chunk_id": "chunk_00005",
-        "text": "## Historical Prediction Example\n\nDate: December 31, 2024\n\nActual AQI: 136\n\nPredicted AQI: 144.66\n\nAbsolute prediction error: 8.66\n\nBoth values belong to the Moderate category.\n\n## Forecast Example\n\nForecast date: January 1, 2025\n\nPredicted AQI: 179.13\n\nCategory: Moderate\n\nThe forecast uses historical observations ending\nDecember 31, 2024.\n\nThis is not a live AQI forecast.",
+        "text": "## Explainable AI\n\nSHAP explains how individual features contribute to model predictions.\n\nThe three most important global features are:\n\n- PM2.5_LAG_1: 37.36\n- AQI_LAG_1: 35.91\n- PM10_LAG_1: 22.37\n\nThese values represent mean absolute SHAP contributions, not percentages.\n\nSHAP explanations describe model behavior and do not establish causal relationships.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 375
+        "character_count": 358
     },
     {
         "chunk_id": "chunk_00006",
-        "text": "## Indian AQI Categories\n\nGood: 0 to 50\n\nSatisfactory: 51 to 100\n\nModerate: 101 to 200\n\nPoor: 201 to 300\n\nVery Poor: 301 to 400\n\nSevere: 401 to 500\n\n## System Limitations\n\nThe historical dataset ends in December 2024.\n\nCurrent forecasts require recent compatible\npollution observations.\n\nThe model requires at least 14 consecutive days\nof historical pollution readings.\n\nThe model does not independently establish the\ncauses of air pollution.\n\nForecasts are estimates, not guaranteed outcomes.",
+        "text": "## Forecasting\n\nThe model generates one-day-ahead point predictions.\n\nFor December 31, 2024, the actual AQI was 136 and the predicted AQI was approximately 144.66.\n\nUsing historical observations through December 31, 2024, the model predicted an AQI of 179.13 for January 1, 2025, classified as Moderate.\n\nThis is a historical-data forecast, not a current live AQI reading.",
         "metadata": {
             "source": "project_knowledge.md",
             "page": null,
             "file_type": "md"
         },
-        "character_count": 493
+        "character_count": 372
+    },
+    {
+        "chunk_id": "chunk_00007",
+        "text": "This is a historical-data forecast, not a current live AQI reading.\n\nThe forecasting API supports newer user-supplied observations when at least 14 consecutive days of compatible pollution measurements are provided.",
+        "metadata": {
+            "source": "project_knowledge.md",
+            "page": null,
+            "file_type": "md"
+        },
+        "character_count": 215
+    },
+    {
+        "chunk_id": "chunk_00008",
+        "text": "## Indian AQI Categories\n\n- Good: 0–50\n- Satisfactory: 51–100\n- Moderate: 101–200\n- Poor: 201–300\n- Very Poor: 301–400\n- Severe: 401–500",
+        "metadata": {
+            "source": "project_knowledge.md",
+            "page": null,
+            "file_type": "md"
+        },
+        "character_count": 136
+    },
+    {
+        "chunk_id": "chunk_00009",
+        "text": "## RAG Architecture\n\nThe AI assistant uses FAISS semantic retrieval, BM25 keyword retrieval and Reciprocal Rank Fusion.\n\nThe embedding model is all-MiniLM-L6-v2 running through ONNX Runtime.\n\nGroq provides language model inference using openai/gpt-oss-20b.\n\nAn intelligent query router selects analytical tools or knowledge retrieval according to the question.\n\nThe assistant provides source citations when supported by retrieved evidence.",
+        "metadata": {
+            "source": "project_knowledge.md",
+            "page": null,
+            "file_type": "md"
+        },
+        "character_count": 439
+    },
+    {
+        "chunk_id": "chunk_00010",
+        "text": "## Limitations\n\nThe bundled dataset ends on December 31, 2024.\n\nThe application does not have an integrated live AQI data feed.\n\nNewer compatible observations can be submitted through the forecasting API.\n\nPredictions are estimates and are not guaranteed to match actual future pollution levels.\n\nThe model produces point estimates rather than calibrated prediction intervals.\n\nThe assistant must not invent current AQI measurements, unsupported statistics or causal explanations.",
+        "metadata": {
+            "source": "project_knowledge.md",
+            "page": null,
+            "file_type": "md"
+        },
+        "character_count": 480
     }
 ]

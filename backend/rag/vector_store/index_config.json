@@ -1,7 +1,9 @@
 {
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_runtime": "onnxruntime",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
     "dimension": 384,
-    "total_vectors": 7,
+    "total_vectors": 11,
     "similarity_metric": "cosine",
     "index_type": "IndexFlatIP"
 }

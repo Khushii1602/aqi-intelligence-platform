@@ -1,143 +1,103 @@
-
-# AQI Intelligence Platform
+# AQI Intelligence Platform — Project Knowledge Base
 
 ## Project Overview
 
-The AQI Intelligence Platform is an explainable
-machine learning system for one-day-ahead air
-quality forecasting and historical pollution analysis.
+The AQI Intelligence Platform combines machine learning, historical pollution analytics, explainable AI, hybrid retrieval-augmented generation, and an interactive React dashboard.
 
 ## Dataset
 
-The historical dataset contains 1,461 daily
-observations from January 1, 2021 to December 31, 2024.
-
-The measured variables include:
-
-- PM2.5
-- PM10
-- NO2
-- SO2
-- CO
-- Ozone
-- AQI
-
-After feature engineering, 1,447 observations
-are available for model development.
+- Original records: 1,461 daily observations.
+- Historical period: January 1, 2021 to December 31, 2024.
+- Feature-engineered records: 1,447.
+- Model input features: 70.
+- Pollutants: PM2.5, PM10, NO2, SO2, CO and O3.
+- Historical average AQI: 222.06.
 
 ## Feature Engineering
 
-The forecasting model uses 70 input features.
+The model uses historical pollutant observations, lag features, rolling averages, rolling standard deviations and calendar features.
 
-These include:
-
-- Calendar features
-- Day of week
-- Day of year
-- Weekend indicators
-- Cyclical month encoding
-- Lag features of 1, 2, 3, 7 and 14 days
-- Rolling averages of 3, 7 and 14 days
-- Seven-day rolling standard deviation
-
-Only historical pollutant observations are used
-to forecast the following day's AQI.
+Lag periods include 1, 2, 3, 7 and 14 days. Rolling features use previous observations to prevent target leakage.
 
 ## Machine Learning Models
 
-The following models were evaluated:
+The evaluated models include Linear Regression, Ridge Regression, Random Forest, XGBoost and a persistence baseline.
 
-- Persistence Baseline
-- Linear Regression
-- Ridge Regression
-- Random Forest
-- XGBoost
+Random Forest was selected because it achieved the lowest validation MAE of approximately 36.68.
 
-Random Forest was selected based on the lowest
-validation mean absolute error.
+The selected Random Forest contains 200 decision trees with a maximum depth of 8.
 
 ## Model Performance
 
-Selected model: Random Forest
+Final held-out test results:
 
-Number of decision trees: 200
+- MAE: 29.26
+- RMSE: 38.83
+- R-squared: 0.8820
+- Persistence baseline MAE: 32.97
+- Test MAE improvement over persistence: approximately 11.25%.
 
-Test MAE: 29.26 AQI points
+R-squared measures explained variance and must not be described as classification accuracy.
 
-Test RMSE: 38.83 AQI points
+Model selection was based on validation performance. The selected model and persistence baseline were evaluated on the final test set.
 
-Test R-squared: 0.8820
+## Explainable AI
 
-Persistence baseline test MAE: 32.97
+SHAP explains how individual features contribute to model predictions.
 
-Test MAE improvement over baseline: approximately 11.25%.
+The three most important global features are:
 
-R-squared represents explained variance.
-It must not be interpreted as classification accuracy.
+- PM2.5_LAG_1: 37.36
+- AQI_LAG_1: 35.91
+- PM10_LAG_1: 22.37
 
-## Explainable Artificial Intelligence
+These values represent mean absolute SHAP contributions, not percentages.
 
-SHAP is used to explain the Random Forest predictions.
+SHAP explanations describe model behavior and do not establish causal relationships.
 
-The most influential features on the test dataset are:
+## Forecasting
 
-1. Previous-day PM2.5: 37.36 mean absolute SHAP value
-2. Previous-day AQI: 35.91 mean absolute SHAP value
-3. Previous-day PM10: 22.37 mean absolute SHAP value
+The model generates one-day-ahead point predictions.
 
-SHAP contributions explain model behavior.
-They do not establish causal relationships.
+For December 31, 2024, the actual AQI was 136 and the predicted AQI was approximately 144.66.
 
-## Historical Prediction Example
+Using historical observations through December 31, 2024, the model predicted an AQI of 179.13 for January 1, 2025, classified as Moderate.
 
-Date: December 31, 2024
+This is a historical-data forecast, not a current live AQI reading.
 
-Actual AQI: 136
-
-Predicted AQI: 144.66
-
-Absolute prediction error: 8.66
-
-Both values belong to the Moderate category.
-
-## Forecast Example
-
-Forecast date: January 1, 2025
-
-Predicted AQI: 179.13
-
-Category: Moderate
-
-The forecast uses historical observations ending
-December 31, 2024.
-
-This is not a live AQI forecast.
+The forecasting API supports newer user-supplied observations when at least 14 consecutive days of compatible pollution measurements are provided.
 
 ## Indian AQI Categories
 
-Good: 0 to 50
+- Good: 0–50
+- Satisfactory: 51–100
+- Moderate: 101–200
+- Poor: 201–300
+- Very Poor: 301–400
+- Severe: 401–500
 
-Satisfactory: 51 to 100
+## RAG Architecture
 
-Moderate: 101 to 200
+The AI assistant uses FAISS semantic retrieval, BM25 keyword retrieval and Reciprocal Rank Fusion.
 
-Poor: 201 to 300
+The embedding model is all-MiniLM-L6-v2 running through ONNX Runtime.
 
-Very Poor: 301 to 400
+Groq provides language model inference using openai/gpt-oss-20b.
 
-Severe: 401 to 500
+An intelligent query router selects analytical tools or knowledge retrieval according to the question.
 
-## System Limitations
+The assistant provides source citations when supported by retrieved evidence.
 
-The historical dataset ends in December 2024.
+## Limitations
 
-Current forecasts require recent compatible
-pollution observations.
+The bundled dataset ends on December 31, 2024.
 
-The model requires at least 14 consecutive days
-of historical pollution readings.
+The application does not have an integrated live AQI data feed.
 
-The model does not independently establish the
-causes of air pollution.
+Newer compatible observations can be submitted through the forecasting API.
 
-Forecasts are estimates, not guaranteed outcomes.
+Predictions are estimates and are not guaranteed to match actual future pollution levels.
+
+The model produces point estimates rather than calibrated prediction intervals.
+
+The assistant must not invent current AQI measurements, unsupported statistics or causal explanations.
